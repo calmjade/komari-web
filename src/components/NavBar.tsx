@@ -1,9 +1,9 @@
 import ThemeSwitch from "./ThemeSwitch";
 import ColorSwitch from "./ColorSwitch";
 import LanguageSwitch from "./Language";
-import { AccountProvider, useAccount } from "@/contexts/AccountContext";
+import { useAccount } from "@/contexts/AccountContext";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
-import { LogIn } from "lucide-react";
+import { LogIn, Plane } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { useTranslation } from "react-i18next";
@@ -112,6 +112,21 @@ const NavBar = () => {
         <ThemeSwitch />
         <ColorSwitch />
         <LanguageSwitch />
+        {account?.logged_in && (
+          <MotionIconButton
+            variant="soft"
+            title={t("subscription.title", "节点订阅")}
+            aria-label={t("subscription.title", "节点订阅")}
+            onClick={() => {
+              window.location.href = "/admin/subscription";
+            }}
+            whileHover={CONTROL_MOTION.hover}
+            whileTap={CONTROL_MOTION.tap}
+            transition={CONTROL_MOTION.transition}
+          >
+            <Plane size={16} />
+          </MotionIconButton>
+        )}
         <MotionButton
           onClick={() => {
             window.location.href =
@@ -129,10 +144,4 @@ const NavBar = () => {
   );
 };
 
-const NavBarWithAccount = () => (
-  <AccountProvider>
-    <NavBar />
-  </AccountProvider>
-);
-
-export default NavBarWithAccount;
+export default NavBar;

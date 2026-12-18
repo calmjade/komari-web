@@ -2,7 +2,6 @@ import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import AdminPanelBar from "../../components/admin/AdminPanelBar";
 import { AdminNavigationProvider } from "@/contexts/AdminNavigationContext";
-import { AccountProvider } from "@/contexts/AccountContext";
 import { updateSettingsWithToast, useSettings } from "@/lib/api";
 import { Button, Dialog, Flex } from "@radix-ui/themes";
 import NotificationUpgradeNotice from "@/components/admin/NotificationUpgradeNotice";
@@ -140,9 +139,5 @@ const AdminRoute = () => {
 };
 
 export default function Admin() {
-  return (
-    <AccountProvider>
-      <AdminRoute />
-    </AccountProvider>
-  );
+  return <AdminRoute />;
 }

@@ -9,7 +9,8 @@ import ColorSwitch from "@/components/ColorSwitch";
 import LoginField from "@/components/auth/LoginField";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";
 import { useLogin } from "@/components/auth/useLogin";
-import { AccountProvider, useAccount } from "@/contexts/AccountContext";
+import { useAccount } from "@/contexts/AccountContext";
+import { getRPC2Client } from "@/contexts/RPC2Context";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { Skeletonize } from "@/components/ui/skeleton";
 import { AutoHeight, SlideSwap } from "@/components/motion";
@@ -52,6 +53,9 @@ const AdminLoginPage = () => {
       }
     },
     onSuccess: async () => {
+      const rpc2 = getRPC2Client();
+      rpc2.disconnect();
+      await rpc2.connect().catch(() => {});
       await refresh();
       const oauthRedirect = sessionStorage.getItem("oauth_redirect");
       if (oauthRedirect) {
@@ -343,10 +347,4 @@ const AdminLoginPage = () => {
   );
 };
 
-const AdminLogin = () => (
-  <AccountProvider>
-    <AdminLoginPage />
-  </AccountProvider>
-);
-
-export default AdminLogin;
+export default AdminLoginPage;

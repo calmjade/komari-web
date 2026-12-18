@@ -11,6 +11,11 @@
       "icon": "Server"
     },
     {
+      "labelKey": "subscription.title",
+      "path": "/admin/subscription",
+      "icon": "Plane"
+    },
+    {
       "labelKey": "operations.workbench",
       "path": "/terminal",
       "icon": "SquareTerminal",

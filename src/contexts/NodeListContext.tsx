@@ -1,5 +1,7 @@
 import React from "react";
 import { useRPC2Call } from "./RPC2Context";
+import { usePublicInfo } from "./PublicInfoContext";
+import { useAccount } from "./AccountContext";
 
 export type NodeBasicInfo = {
   /** 节点唯一标识符 */
@@ -88,6 +90,8 @@ export const NodeListProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
   const { call } = useRPC2Call();
+  const { publicInfo, isLoading: publicInfoLoading } = usePublicInfo();
+  const { account, loading: accountLoading } = useAccount();
   const refreshSeqRef = React.useRef(0);
   const mountedRef = React.useRef(true);
 
@@ -172,8 +176,17 @@ export const NodeListProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [call]);
 
   React.useEffect(() => {
+    if (publicInfoLoading || accountLoading) {
+      return;
+    }
+    if (publicInfo?.private_site && !account?.logged_in) {
+      setError(null);
+      setNodeList([]);
+      setIsLoading(false);
+      return;
+    }
     refresh();
-  }, [refresh]);
+  }, [publicInfo?.private_site, publicInfoLoading, account?.logged_in, accountLoading, refresh]);
 
   const contextValue = React.useMemo(
     () => ({ nodeList, isLoading, error, refresh }),

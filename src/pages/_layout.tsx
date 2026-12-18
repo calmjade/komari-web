@@ -1,8 +1,11 @@
 import { LiveDataProvider } from "@/contexts/LiveDataContext";
 import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
-import { Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
+import { useAccount } from "@/contexts/AccountContext";
+import Loading from "@/components/loading";
+import { loginPath } from "@/utils/loginRedirect";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { motion } from "motion/react";
 import { SURFACE_MOTION } from "@/lib/motion";
@@ -83,6 +86,23 @@ const InnerLayout = () => {
 };
 
 const IndexLayout = () => {
+  const { publicInfo, isLoading: publicInfoLoading } = usePublicInfo();
+  const { account, loading: accountLoading } = useAccount();
+  const location = useLocation();
+
+  if (publicInfoLoading || accountLoading) {
+    return <Loading />;
+  }
+
+  if (publicInfo?.private_site && !account?.logged_in) {
+    return (
+      <Navigate
+        to={loginPath(location.pathname, location.search)}
+        replace
+      />
+    );
+  }
+
   return (
     <LiveDataProvider>
       <InnerLayout />

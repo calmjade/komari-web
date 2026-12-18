@@ -19,6 +19,7 @@ import { useRoutes } from "react-router-dom";
 import { routes } from "./routes";
 import Loading from "./components/loading";
 import { PublicInfoProvider } from "./contexts/PublicInfoContext";
+import { AccountProvider } from "./contexts/AccountContext";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { Toaster } from "./components/ui/sonner";
 import { RPC2Provider } from "./contexts/RPC2Context";
@@ -107,12 +108,14 @@ const App = () => {
             ) : (
               <RPC2Provider>
                 <PublicInfoProvider>
-                  <NodeListProvider>
-                    <Toaster />
-                    <OfflineIndicator />
-                    <NavigationProgress />
-                    {routing}
-                  </NodeListProvider>
+                  <AccountProvider>
+                    <NodeListProvider>
+                      <Toaster />
+                      <OfflineIndicator />
+                      <NavigationProgress />
+                      {routing}
+                    </NodeListProvider>
+                  </AccountProvider>
                 </PublicInfoProvider>
               </RPC2Provider>
             )}
