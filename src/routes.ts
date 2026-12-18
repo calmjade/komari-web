@@ -91,6 +91,10 @@ export const routes: RouteObject[] = [
         ...page(() => import("./pages/admin/subscription")),
       },
       {
+        path: "downloader",
+        ...page(() => import("./pages/admin/downloader")),
+      },
+      {
         path: "theme_managed",
         ...page(() => import("./pages/admin/theme_managed.tsx")),
       },

@@ -16,6 +16,11 @@
       "icon": "Plane"
     },
     {
+      "labelKey": "downloader.title",
+      "path": "/admin/downloader",
+      "icon": "Download"
+    },
+    {
       "labelKey": "operations.workbench",
       "path": "/terminal",
       "icon": "SquareTerminal",

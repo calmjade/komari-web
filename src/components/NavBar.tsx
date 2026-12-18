@@ -3,7 +3,7 @@ import ColorSwitch from "./ColorSwitch";
 import LanguageSwitch from "./Language";
 import { useAccount } from "@/contexts/AccountContext";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
-import { LogIn, Plane } from "lucide-react";
+import { Download, LogIn, Plane } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { usePublicInfo } from "@/contexts/PublicInfoContext";
 import { useTranslation } from "react-i18next";
@@ -113,19 +113,34 @@ const NavBar = () => {
         <ColorSwitch />
         <LanguageSwitch />
         {account?.logged_in && (
-          <MotionIconButton
-            variant="soft"
-            title={t("subscription.title", "节点订阅")}
-            aria-label={t("subscription.title", "节点订阅")}
-            onClick={() => {
-              window.location.href = "/admin/subscription";
-            }}
-            whileHover={CONTROL_MOTION.hover}
-            whileTap={CONTROL_MOTION.tap}
-            transition={CONTROL_MOTION.transition}
-          >
-            <Plane size={16} />
-          </MotionIconButton>
+          <>
+            <MotionIconButton
+              variant="soft"
+              title={t("subscription.title", "节点订阅")}
+              aria-label={t("subscription.title", "节点订阅")}
+              onClick={() => {
+                window.location.href = "/admin/subscription";
+              }}
+              whileHover={CONTROL_MOTION.hover}
+              whileTap={CONTROL_MOTION.tap}
+              transition={CONTROL_MOTION.transition}
+            >
+              <Plane size={16} />
+            </MotionIconButton>
+            <MotionIconButton
+              variant="soft"
+              title={t("downloader.title", "离线下载")}
+              aria-label={t("downloader.title", "离线下载")}
+              onClick={() => {
+                window.location.href = "/admin/downloader";
+              }}
+              whileHover={CONTROL_MOTION.hover}
+              whileTap={CONTROL_MOTION.tap}
+              transition={CONTROL_MOTION.transition}
+            >
+              <Download size={16} />
+            </MotionIconButton>
+          </>
         )}
         <MotionButton
           onClick={() => {
